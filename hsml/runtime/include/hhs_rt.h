@@ -24,7 +24,7 @@ typedef struct HhsRtHook {
 
 typedef struct HhsRtMod {
     const char *name;            /* "HUD of Time" */
-    const char *version;         /* "1.4" */
+    const char *version;         /* "1.5" */
     const char *variant;         /* "12 Hour" */
     const HhsRtHook *hooks;
     int nhooks;
@@ -39,6 +39,11 @@ void hhs_rt_log(const char *fmt, ...);            /* HSML's hsml.log, under the 
 const char *hhs_rt_game_dir(void);                /* <game>: the folder with romfs\ and mods\ */
 const char *hhs_rt_mod_dir(void);                 /* <game>\mods\<folder>\hsml */
 uint64_t hhs_rt_host_sym(const char *name);       /* 0 when the exe has no such symbol */
+
+#ifndef _WIN32
+/* (sha256_linux.c) the Linux build's SHA-256 (the Windows build uses BCrypt): lowercase hex of n bytes; 0 on bad input */
+int hhs_sha256_hex(const unsigned char *p, size_t n, char out[65]);
+#endif
 
 #ifdef HHS_RT_DIAG   /* (diagnostic builds only: rt_diag.c) */
 void hhs_rt_diag_site(Ctx *c, const char *id);
